@@ -4,16 +4,17 @@
   const filter = document.querySelector("[data-filter]");
   const cardsRoot = document.querySelector(".cards");
   const empty = document.querySelector("[data-empty]");
-  const path = window.location.pathname.replace(/\\/+$/, "").replace(/\\.html$/i, "");
+  const path = window.location.pathname.replace(/\/+$/, "").replace(/\.html$/i, "");
   const page = path.split("/").pop() || "home";
   const feeds = {
     gallery: { file: "/gallery.json", title: "No approved photographs are published yet.", mode: "gallery" },
     announcements: { file: "/announcements.json", title: "There are no approved announcements published at the moment.", mode: "published" },
     press: { file: "/press-centre.json", title: "There are no approved press items published at the moment.", mode: "published" },
+    "press-centre": { file: "/press-centre.json", title: "There are no approved press items published at the moment.", mode: "published" },
     news: { file: "/news.json", title: "There are no approved news items published yet.", mode: "published" }
   };
   function txt(value) { return typeof value === "string" ? value.trim() : ""; }
-  function validDate(value) { return /^\\d{4}-\\d{2}-\\d{2}$/.test(txt(value)) && !txt(value).startsWith("YYYY"); }
+  function validDate(value) { return /^\d{4}-\d{2}-\d{2}$/.test(txt(value)) && !txt(value).startsWith("YYYY"); }
   function safeUrl(value) {
     const url = txt(value);
     if (url.startsWith("/") && !url.startsWith("//")) return url;
@@ -22,7 +23,7 @@
   }
   function usable(item, mode) {
     if (!item || !txt(item.title) || !validDate(item.date)) return false;
-    if (mode === "published" && item.status !== "published") return false;
+    if (item.status !== "published") return false;
     if (mode === "gallery" && (!txt(item.image) || /replace-with|placeholder|event title/i.test(txt(item.image) + " " + txt(item.title)))) return false;
     return true;
   }
@@ -59,7 +60,15 @@
     if (txt(item.location)) body.appendChild(node("p","note","Location: "+txt(item.location)));
     if (txt(item.credit)) body.appendChild(node("p","note","Photo: "+txt(item.credit)));
     const href = safeUrl(item.url);
-    if (href) { const a = node("a","card-link","Read more →"); a.href=href; if (href.startsWith("http")) a.rel="noopener noreferrer"; body.appendChild(a); }
+    if (href) {
+      const destination = new URL(href, window.location.origin);
+      if (destination.origin !== window.location.origin || destination.pathname !== "/") {
+        const a = node("a", "card-link", "Read more →");
+        a.href = href;
+        if (destination.origin !== window.location.origin) a.rel = "noopener noreferrer";
+        body.appendChild(a);
+      }
+    }
     article.appendChild(body);
     return article;
   }
@@ -74,7 +83,12 @@
       card.classList.toggle("hidden", !show);
       if (show) count++;
     });
-    if (empty) empty.classList.toggle("hidden", count > 0);
+    if (empty) {
+      const heading = empty.querySelector("strong");
+      const total = cardsRoot.querySelectorAll("[data-card]").length;
+      if (heading && total > 0 && count === 0) heading.textContent = "No matching items were found.";
+      empty.classList.toggle("hidden", count > 0);
+    }
   }
   if (search) search.addEventListener("input", applyFilters);
   if (filter) filter.addEventListener("change", applyFilters);
@@ -102,5 +116,29 @@
         }
       });
   } else applyFilters();
+
+  const homeNews = document.querySelector("[data-home-news]");
+  const homeEmpty = document.querySelector("[data-home-empty]");
+  if (homeNews) {
+    fetch("/news.json", {cache:"no-store",headers:{"Accept":"application/json"}})
+      .then(response => { if (!response.ok) throw new Error("News feed request failed: "+response.status); return response.json(); })
+      .then(data => {
+        const items = Array.isArray(data.items) ? data.items.filter(item => usable(item, "published")) : [];
+        items.sort((a,b) => txt(b.date).localeCompare(txt(a.date)));
+        homeNews.replaceChildren(...items.slice(0, 3).map(item => renderItem(item, "published")));
+        if (homeEmpty) {
+          const heading = homeEmpty.querySelector("strong");
+          if (heading) heading.textContent = items.length ? "" : "No approved updates are published yet.";
+          homeEmpty.classList.toggle("hidden", items.length > 0);
+        }
+      })
+      .catch(() => {
+        if (homeEmpty) {
+          const heading = homeEmpty.querySelector("strong");
+          if (heading) heading.textContent = "Recent updates could not be loaded.";
+        }
+      });
+  }
+
   document.querySelectorAll("[data-current-year], #year").forEach(el => el.textContent = String(new Date().getFullYear()));
 })();

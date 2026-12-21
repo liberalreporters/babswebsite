@@ -10,10 +10,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/site.css">
-      <meta property="og:type" content="website">
+    <link rel="canonical" href="https://babatundeogunlade.com/">
+    <meta property="og:type" content="website">
     <meta property="og:url" content="https://babatundeogunlade.com/">
     <meta property="og:title" content="Hon. Babatunde Sunday Ogunlade | Public Information">
     <meta property="og:description" content="Official public information website for Hon. Babatunde Sunday Ogunlade, a committed community leader focused on accountable representation and practical development.">
+    <meta property="og:image" content="https://babatundeogunlade.com/babatunde-ogunlade-portrait2.jpg">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -80,7 +82,7 @@
             <div class="ring ring-one"></div>
             <div class="ring ring-two"></div>
             <div class="portrait-wrap">
-              <img src="/babatunde-ogunlade-portrait2.jpg" alt="Portrait of Hon. Babatunde Sunday Ogunlade">
+              <img src="/babatunde-ogunlade-portrait2.jpg" alt="Portrait of Hon. Babatunde Sunday Ogunlade" fetchpriority="high">
             </div>
             <div class="badge badge-top">Public service</div>
             <div class="badge badge-left">APC</div>
@@ -207,31 +209,20 @@
       <section class="section">
         <div class="container">
           <div class="section-heading">
-            <span class="section-tag">Latest from BABS Media</span>
-            <h2>Updates, statements and community engagement.</h2>
-            <p>Read official media updates and explore moments from recent constituency activities.</p>
+            <span class="section-tag">Latest updates</span>
+            <h2>Recent public information.</h2>
+            <p>Browse dated items published by the media team. Drafts and undated items are not shown.</p>
           </div>
-          <div class="feature-grid three-up">
-            <article class="feature-card media-card">
-              <img src="/FB_IMG_1791776857340.jpg" alt="Hon. Babatunde Ogunlade at the ward tour finale" loading="lazy">
-              <span class="section-tag">Community engagement</span><h3>Ward tour concludes with a focus on inclusive representation</h3>
-              <p>The candidate’s media team reported a closing engagement centred on listening, empowerment and continued consultation.</p>
-              <a href="/news">Read news and updates →</a>
-            </article>
-            <article class="feature-card media-card">
-              <img src="/IMG-20261001-WA0018.jpg" alt="Oyo APC candidates at a public political event" loading="lazy">
-              <span class="section-tag">News &amp; updates</span><h3>Public information from the campaign</h3>
-              <p>Browse announcements, public messages and updates published by the BABS Media team.</p>
-              <a href="/news">Explore updates →</a>
-            </article>
-            <article class="feature-card media-card">
-              <img src="/babatunde-ogunlade-poster.jpg" alt="Babatunde Ogunlade campaign publication artwork" loading="lazy">
-              <span class="section-tag">Press Centre</span><h3>Statements and media resources</h3>
-              <p>Find press releases, official statements and background information in one place.</p>
-              <a href="/press-centre">Visit Press Centre →</a>
-            </article>
+          <div class="feed-grid" data-home-news aria-live="polite"></div>
+          <div class="empty-state" data-home-empty role="status">
+            <strong>Loading recent updates…</strong>
+            <p>Published items will appear here.</p>
           </div>
-          <div class="standout-actions"><a href="/gallery" class="button button-secondary">View photo gallery</a><a href="/contact" class="button button-primary">Send an enquiry</a></div>
+          <div class="standout-actions">
+            <a href="/news" class="button button-primary">All news and updates</a>
+            <a href="/press-centre" class="button button-secondary">Visit Press Centre</a>
+            <a href="/gallery" class="button button-secondary">View photo gallery</a>
+          </div>
         </div>
       </section>
 
@@ -247,7 +238,6 @@
           </div>
         </div>
       </section>
-    <section class="section"><div class="container"><p class="eyebrow">A practical vision for Ibarapa East</p><h2>Community first. Opportunity for all. Progress that lasts.</h2><p>Public service begins with understanding everyday realities: the cost of moving farm produce, the quality of learning environments, access to primary healthcare, and the opportunities available to young people. This platform sets out proposed priorities for constructive public discussion across Eruwa, Lanlate and communities throughout Ibarapa East.</p><div class="card-grid"><article class="card"><h3>Youth &amp; Education</h3><p>Skills pathways, digital literacy, education support advocacy and stronger links between training and employment.</p><a href="/priorities">Explore proposals →</a></article><article class="card"><h3>Agriculture &amp; Markets</h3><p>Practical support for farmers, better storage and market connections, and enterprise opportunities for young people.</p><a href="/priorities">Explore proposals →</a></article><article class="card"><h3>Infrastructure</h3><p>Evidence-led advocacy for passable feeder roads, safe water, reliable power and maintained public facilities.</p><a href="/priorities">Explore proposals →</a></article><article class="card"><h3>Healthcare Access</h3><p>Engagement with relevant authorities to improve primary care readiness, outreach and essential supplies.</p><a href="/priorities">Explore proposals →</a></article></div></div></section><section class="section"><div class="container"><h2>Public information and updates</h2><p>Use the Press Centre for official statements and media resources, and News &amp; Updates for dated announcements and public activity. Items should be published with verified dates and context.</p><div class="button-row"><a class="button" href="/priorities">Read Proposed Priorities</a><a class="button button-secondary" href="/contact">Share a Community Suggestion</a><a href="/press">Visit Press Centre</a></div></div></section><section class="section"><div class="container"><h2>Transparency starts with clear expectations</h2><p>The policy areas on this website are proposals and advocacy priorities, not a record of completed government projects or guaranteed outcomes. Legislative action depends on due process, available resources, collaboration with executive agencies and public oversight. Progress should be communicated with evidence, dates and clear explanations.</p><p><a href="/profile">Read the profile and experience</a> · <a href="/news">Latest news and updates</a></p></div></section>
     </main>
 
     <footer class="site-footer">
@@ -292,5 +282,6 @@
     </footer>
 
     <script src="/assets/js/site.js"></script>
+    <script src="/editorial.js" defer></script>
   </body>
 </html>

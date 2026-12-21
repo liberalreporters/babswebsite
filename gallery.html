@@ -61,31 +61,26 @@
 
       <section class="section">
         <div class="container">
-          <div class="content-grid">
-            <article class="gallery-card">
-              <img src="/FB_IMG_1791776326350.jpg" alt="Community engagement portrait">
-              <h3>Community engagement</h3>
-              <p>Public interaction and local engagement remain central to outreach efforts.</p>
-            </article>
-            <article class="gallery-card">
-              <img src="/FB_IMG_1791776857340.jpg" alt="Campaign moment in the community">
-              <h3>Campaign visibility</h3>
-              <p>Visible leadership and direct community participation continue to shape public communication.</p>
-            </article>
-            <article class="gallery-card">
-              <img src="/IMG-20260918-WA0003.jpg" alt="Public leadership event">
-              <h3>Public service</h3>
-              <p>Moments of connection across communities highlight the importance of local leadership.</p>
-            </article>
-            <article class="gallery-card">
-              <img src="/IMG-20261001-WA0018.jpg" alt="Community gathering or event">
-              <h3>People-first focus</h3>
-              <p>Public engagement continues to be centered on listening, support, and development.</p>
-            </article>
+          <div class="toolbar" role="search">
+            <label class="sr-only" for="gallery-search">Search gallery</label>
+            <input id="gallery-search" type="search" placeholder="Search photographs" data-search>
+            <label class="sr-only" for="gallery-category">Filter by category</label>
+            <select id="gallery-category" data-filter>
+              <option value="all">All categories</option>
+              <option value="welcome-banners">Welcome banners</option>
+              <option value="rallies-events">Rallies and events</option>
+              <option value="support-groups">Support groups</option>
+              <option value="campaign-graphics">Campaign graphics</option>
+              <option value="press-media">Press and media</option>
+            </select>
+          </div>
+          <div class="feed-grid cards" aria-live="polite"></div>
+          <div class="empty-state" data-empty role="status">
+            <strong>Loading approved photographs…</strong>
+            <p>Authorised images with verified captions will appear here.</p>
           </div>
         </div>
       </section>
-    <section class="section"><div class="container"><h2>Photo albums and public activity</h2><p>Gallery entries should document genuine events and activities with accurate captions. No image should be presented as evidence of a meeting, project or endorsement unless the context has been confirmed.</p><div class="card-grid"><article class="card"><h3>Community engagement</h3><p>Images from verified listening sessions, constituency visits and public consultations.</p><p><em>Album awaiting verified photographs and dates.</em></p></article><article class="card"><h3>Town halls and meetings</h3><p>Photographs with event name, location, date and a brief explanation of the meeting’s purpose.</p><p><em>Album awaiting verified photographs and dates.</em></p></article><article class="card"><h3>Youth and skills initiatives</h3><p>Documented training, sports, education and youth-development activities.</p><p><em>Album awaiting verified photographs and dates.</em></p></article><article class="card"><h3>Leadership and stakeholder meetings</h3><p>Verified meetings with community associations, institutions and relevant stakeholders.</p><p><em>Album awaiting verified photographs and dates.</em></p></article></div><p>When adding images, include descriptive alt text, a concise title, date if known, location where appropriate, and permission to publish. Avoid exposing private individuals’ sensitive information.</p></div></section>
     </main>
 
     <footer class="site-footer">
@@ -130,5 +125,6 @@
     </footer>
 
     <script src="/assets/js/site.js"></script>
+    <script src="/editorial.js" defer></script>
   </body>
 </html>

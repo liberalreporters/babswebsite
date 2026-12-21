@@ -61,21 +61,39 @@
 
       <section class="section">
         <div class="container">
-          <div class="content-stack">
-            <article class="news-card">
-              <span class="section-tag">Media release</span>
-              <h3>Open communication remains a priority</h3>
-              <p>Public information and media engagement should remain factual, transparent, and respectful of public interest in verified commentary and updates.</p>
-            </article>
-            <article class="news-card">
-              <span class="section-tag">Statement</span>
-              <h3>Public engagement and accountability</h3>
-              <p>Community engagement and local needs remain central to the public platform and the broader development conversation.</p>
-            </article>
+          <div class="section-heading">
+            <span class="section-tag">Published material</span>
+            <h2>Statements and media updates</h2>
+            <p>Items are listed with publication dates and source information where available. Drafts are not displayed.</p>
+          </div>
+          <div class="toolbar" role="search">
+            <label class="sr-only" for="press-search">Search press releases and statements</label>
+            <input id="press-search" type="search" placeholder="Search press releases and statements" data-search>
+            <label class="sr-only" for="press-category">Filter by category</label>
+            <select id="press-category" data-filter>
+              <option value="all">All categories</option>
+              <option value="press-release">Press releases</option>
+              <option value="official-statement">Official statements</option>
+              <option value="media-advisory">Media advisories</option>
+              <option value="event-report">Event reports</option>
+              <option value="media-coverage">Media coverage</option>
+              <option value="public-notice">Public notices</option>
+            </select>
+          </div>
+          <div class="feed-grid cards" aria-live="polite"></div>
+          <div class="empty-state" data-empty role="status">
+            <strong>Loading published press items…</strong>
+            <p>Approved statements and media releases will appear here.</p>
           </div>
         </div>
       </section>
-    <section class="section"><div class="container"><h2>Official media resources</h2><p>The Press Centre is intended for journalists, editors, broadcasters and community information platforms seeking attributable statements and background information. Please confirm the publication date, attribution and status of every document before reuse.</p><div class="card-grid"><article class="card"><p class="eyebrow">Media enquiries</p><h3>Interview and clarification requests</h3><p>Send the subject, outlet, deadline, format and contact details through the contact page. Requests are subject to confirmation and availability.</p><a href="/contact">Submit a media request →</a></article><article class="card"><p class="eyebrow">Download kit</p><h3>Press materials</h3><p>Official portrait files, approved biography, logos and downloadable statements should be added here only after final approval and rights checks.</p><p><em>Media kit files are not yet listed.</em></p></article></div><h2>Publication standards</h2><ul><li>Statements should carry a clear date, title and attribution.</li><li>Corrections should be logged transparently, with the original publication context preserved where practical.</li><li>Images should include captions, dates where known, and accurate alternative text.</li><li>Draft proposals must not be described as enacted policy, funded projects or completed achievements.</li></ul><p>For recent updates, visit <a href="/news">News &amp; Updates</a>.</p></div></section>
+      <section class="section section-soft">
+        <div class="container">
+          <h2>Media enquiries</h2>
+          <p>Verified contact details are not currently published. Please check this page for updated statements and <a href="/contact">contact information</a>.</p>
+          <p>For dated public updates, visit <a href="/news">News &amp; Updates</a>.</p>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -120,5 +138,6 @@
     </footer>
 
     <script src="/assets/js/site.js"></script>
+    <script src="/editorial.js" defer></script>
   </body>
 </html>

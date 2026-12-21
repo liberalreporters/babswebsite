@@ -29,5 +29,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/press",
+      "destination": "/press-centre",
+      "permanent": true
+    },
+    {
+      "source": "/press.html",
+      "destination": "/press-centre",
+      "permanent": true
+    },
+    {
+      "source": "/announcements.html",
+      "destination": "/announcements",
+      "permanent": true
+    }
   ]
 }

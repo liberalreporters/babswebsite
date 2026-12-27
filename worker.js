@@ -148,8 +148,16 @@ export default {
       });
     }
     const headers = new Headers(upstream.headers);
-    headers.set("Cache-Control", "no-store");
-    headers.set("X-Robots-Tag", "noindex, nofollow");
+    // Public pages must remain indexable and readable by social-preview crawlers.
+    // Keep noindex on the private CMS only; Cloudflare Access should enforce its login.
+    headers.set("Cache-Control", decodedPath === "admin/index.html" || decodedPath.startsWith("admin/")
+      ? "no-store"
+      : "public, max-age=300, s-maxage=300");
+    if (decodedPath === "admin/index.html" || decodedPath.startsWith("admin/")) {
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    } else {
+      headers.delete("X-Robots-Tag");
+    }
     const mime = {
       ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
       ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
